@@ -1,0 +1,46 @@
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command:
+      - -m
+      - /models/${GGUF_FILENAME:-Panini-1-Q4_K_M.gguf}
+      - --jinja
+      - -c
+      - "8192"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+    volumes:
+      - ./models:/models:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  panini:
+    build: .
+    depends_on:
+      - llama-server
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    environment:
+      - MODEL_BACKEND=${MODEL_BACKEND:-openai_compat}
+      - MODEL_NAME=${MODEL_NAME:-hlls/Panini-1}
+      - MODEL_API_URL=${MODEL_API_URL:-http://llama-server:8080/v1/chat/completions}
+      - PANINI_API_URL=http://127.0.0.1:8000
+      - RATE_LIMIT_RPM=${RATE_LIMIT_RPM:-120}
+      - DB_PATH=/app/storage/panini.db
+      - MODEL_DIR=/app/models
+    volumes:
+      - panini_data:/app/storage
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  panini_data:
