@@ -19,10 +19,17 @@ client = TestClient(app)
 
 
 def test_health_and_metrics() -> None:
-    r = client.get("/api/health")
-    assert r.status_code == 200
-    data = r.json()
-    assert data["languages_count"] == 15
+    with patch.object(engine, "aresolve_active_backend", new=AsyncMock(return_value="llamacpp")):
+        r_ok = client.get("/api/health")
+        assert r_ok.status_code == 200
+        data = r_ok.json()
+        assert data["ready"] is True
+        assert data["languages_count"] == 15
+
+    with patch.object(engine, "aresolve_active_backend", new=AsyncMock(side_effect=RuntimeError("unconfigured"))):
+        r_deg = client.get("/api/health")
+        assert r_deg.status_code == 503
+        assert r_deg.json()["ready"] is False
 
     m = client.get("/api/metrics")
     assert m.status_code == 200

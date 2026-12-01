@@ -2,30 +2,33 @@
 
 # Panini (`Panini-1`)
 
-**Production-Grade Neural Machine Translation Platform for Indian Languages**  
-*Built and Managed by **HarVa Literary & Linguistic Systems Lab (HLLS)***
+**Production-Grade Neural Machine Translation for Indian Languages**  
+*Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · **Made in India** 🇮🇳*
 
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
 [![License](https://img.shields.io/badge/License-Apache--2.0-2563eb.svg)](LICENSE.txt)
 [![CI](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml/badge.svg)](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml)
+[![Made in India](https://img.shields.io/badge/Made%20in-India-f97316.svg)](#-model-introduction)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-ff4b4b.svg)](https://streamlit.io/)
-[![Model](https://img.shields.io/badge/Model-Panini--1%20(1.8B)-f97316.svg)](MODEL_CARD.md)
 
-[Model Card](MODEL_CARD.md) · [Training Guide](training/README.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
+[🤗 Model Weights](https://huggingface.co/harvadeeplabs/Panini-1) · [Model Card](MODEL_CARD.md) · [Training Guide](training/README.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
 
 </div>
 
 ---
 
-## Overview
+## Model Introduction
 
-**Panini** is a 100% Python, zero-maintenance, open-source neural machine translation stack engineered specifically for **14 Indian languages paired with English**. Powered by the **Panini-1** (`1.8B` dense transformer) model, the platform combines:
+**Panini** (`Panini-1`) is an open-source, `1.8B`-parameter neural machine translation model and production platform developed by **HarVa Literary & Linguistic Systems Lab (HLLS)**, **Made in India** 🇮🇳.
 
-1. **FastAPI Inference Gateway (`backend/`):** Async REST API with sliding-window per-IP rate limiting, GZip compression, request tracing (`X-Request-ID`, `X-Process-Time-Ms`), bounded concurrency batching, and persistent SQLite WAL caching & history.
-2. **Lightweight Streamlit Studio (`ui/app.py`):** Zero-build Python web interface supporting all 7 structured prompt modes, `.txt` batch document translation, SQLite history management, and rubric-based quality inspection.
-3. **Pluggable Inference Engine (`backend/app/engine.py`):** Seamless routing across `llama-server` / vLLM / SGLang (`openai_compat`), in-process GGUF (`llama-cpp-python`), or Hugging Face `transformers`, with non-blocking `asyncio.to_thread` execution.
-4. **Fine-Tuning & Evaluation Suite (`training/`, `data/`, `eval/`):** Complete DeepSpeed ZeRO-2/ZeRO-3 and LLaMA-Factory LoRA pipelines alongside `7,070` curated Indian-language rubric evaluation records and `6,717` / `353` SFT train/val splits.
+Named after the ancient Indian grammarian Pāṇini, **Panini-1** is purpose-built for **14 Indian languages paired with English**, combining high-accuracy translation with strict instruction-following across terminology glossaries, register/style control, structured data preservation (`JSON`/`YAML`/`XML`/`HTML`), and context-aware translation.
+
+The complete platform is **100% Python** and production-ready out of the box:
+* **FastAPI Inference Gateway (`backend/`):** Async REST API with sliding-window per-IP rate limiting, GZip compression, request tracing (`X-Request-ID`, `X-Process-Time-Ms`), bounded concurrency batching, and persistent SQLite WAL caching & history.
+* **Lightweight Streamlit Studio (`ui/app.py`):** Zero-build Python web studio supporting all 7 structured prompt modes, `.txt` batch document translation, SQLite history management, and rubric-based quality inspection.
+* **Pluggable Inference Router (`backend/app/engine.py`):** Routes seamlessly across `llama-server` / vLLM / SGLang (`openai_compat`), in-process GGUF (`llama-cpp-python`), or Hugging Face `transformers`.
 
 ---
 
@@ -47,14 +50,26 @@ flowchart LR
 
 | Attribute | Specification |
 |---|---|
-| **Model Identifier** | `hlls/Panini-1` (`Panini-1-Q4_K_M.gguf` for quantized inference) |
+| **Model Repository** | [`harvadeeplabs/Panini-1`](https://huggingface.co/harvadeeplabs/Panini-1) |
+| **Organization** | HarVa Literary & Linguistic Systems Lab (HLLS) |
 | **Architecture** | Dense Causal LM (`1.8B` parameters, QK-Norm enabled) |
 | **Hidden / Intermediate Size** | `2048` / `6144` |
 | **Attention Heads (Q / KV)** | `16` query heads / `4` key-value heads (GQA) |
 | **Transformer Layers** | `32` |
 | **Context Window** | `8192` tokens (`max_tokens`: `4096`) |
-| **Default Sampling** | `temperature=0.7`, `top_p=0.6`, `top_k=20`, `repetition_penalty=1.05` |
+| **Recommended Sampling** | `temperature=0.7`, `top_p=0.6`, `top_k=20`, `repetition_penalty=1.05` |
 | **License** | Apache-2.0 (Code & Weights) |
+
+---
+
+## Benchmark Data
+
+> **Benchmark Data: Coming Soon**  
+> Comprehensive evaluation results across **FLORES-200 (Indic 14 languages + English)** and **Panini QA** rubric benchmarks are currently being finalized by **HLLS** and will be published here shortly.
+
+Curated Indic evaluation rubrics (`7,070` records) are already included in `data/eval/`:
+* `data/eval/indic_flores_33langs_rubric.jsonl` (`5,656` records)
+* `data/eval/indic_flores_low_resource_rubric.jsonl` (`1,414` records)
 
 ---
 
@@ -98,52 +113,16 @@ Implemented in `backend/app/prompts.py`:
 
 ---
 
-## Repository Structure
+## Inference and Deployment
 
-```text
-panini/
-├── .github/workflows/ci.yml        # GitHub Actions CI (pytest + ui py_compile)
-├── .streamlit/config.toml          # Streamlit dark theme & server config
-├── backend/
-│   ├── app/
-│   │   ├── engine.py               # Async inference router (openai_compat / llamacpp / transformers)
-│   │   ├── languages.py            # Canonical 15-language allowlist & script metadata
-│   │   ├── main.py                 # FastAPI app, endpoints, CORS, GZip
-│   │   ├── middleware.py           # Sliding-window rate limiter & X-Request-ID tracing
-│   │   ├── prompts.py              # 7 structured prompt builders
-│   │   └── storage.py              # Persistent SQLite WAL cache, history, & telemetry
-│   ├── tests/test_api.py           # Automated API & validation test suite
-│   └── requirements.txt            # Unified Python runtime & test dependencies
-├── data/
-│   ├── eval/                       # 7,070 Indic FLORES-200 rubric evaluation records
-│   ├── scripts/filter_indic_data.py# Dataset curation & SFT split generator
-│   └── train/                      # 6,717 train / 353 val Indic SFT JSONL splits
-├── eval/
-│   └── transrubric_prompts.py      # Rubric drafting & pointwise translation judge prompts
-├── training/
-│   ├── deepspeed_support/          # DeepSpeed ZeRO-2 / ZeRO-3 & LoRA scripts + merge tools
-│   ├── llama_factory_support/      # LLaMA-Factory configs, templates, & ZeRO-3 patches
-│   ├── tools/                      # Checkpoint conversion & verification utilities
-│   ├── requirements.txt            # Training stack dependencies
-│   └── README.md                   # Complete fine-tuning guide
-├── ui/app.py                       # Lightweight Streamlit Studio UI
-├── Dockerfile                      # Single-stage Python 3.11-slim production container
-├── docker-compose.yml              # Multi-service stack (llama-server + panini)
-├── start.ps1                       # Windows all-in-one launcher (llama-server + API + UI)
-├── MODEL_CARD.md                   # Hugging Face Model Card
-├── CONTRIBUTING.md                 # Developer setup & PR workflow
-├── SECURITY.md                     # Vulnerability disclosure policy
-└── LICENSE.txt                     # Apache-2.0 License
+### 1. Download `Panini-1` Weights
+Download `Panini-1-Q4_K_M.gguf` from [`harvadeeplabs/Panini-1`](https://huggingface.co/harvadeeplabs/Panini-1) into `models/`:
+
+```bash
+huggingface-cli download harvadeeplabs/Panini-1 Panini-1-Q4_K_M.gguf --local-dir models
 ```
 
----
-
-## Quick Start
-
-### 1. Prerequisites
-* **Python 3.11+**
-* Model weights: place `Panini-1-Q4_K_M.gguf` inside `models/` (or run an OpenAI-compatible server such as `llama-server`, vLLM, or SGLang).
-
+### 2. Local Platform Setup (FastAPI + Streamlit)
 ```bash
 git clone https://github.com/harvatechs/Panini-1.git
 cd Panini-1
@@ -153,7 +132,6 @@ source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
 ```
 
-### 2. Launch Locally
 * **Windows (all-in-one):**
   ```powershell
   .\start.ps1
@@ -165,13 +143,42 @@ pip install -r backend/requirements.txt
   streamlit run ui/app.py --server.port 8501
   ```
 * **Access:**
-  * **Streamlit UI:** `http://127.0.0.1:8501`
-  * **FastAPI Docs (Swagger):** `http://127.0.0.1:8000/docs`
+  * **Streamlit Studio:** `http://127.0.0.1:8501`
+  * **FastAPI Swagger Docs:** `http://127.0.0.1:8000/docs`
 
 ### 3. Docker Compose
-Place `Panini-1-Q4_K_M.gguf` in `./models/` and start both `llama-server` and `panini`:
+Ensure `models/Panini-1-Q4_K_M.gguf` is present in `./models/` and run:
 ```bash
 docker compose up --build -d
+```
+
+### 4. Standalone `llama.cpp`, `vLLM`, `SGLang`, or `transformers`
+```bash
+# llama.cpp server
+llama-server -m models/Panini-1-Q4_K_M.gguf --jinja -c 8192 --port 8080
+
+# vLLM OpenAI-compatible server
+vllm serve harvadeeplabs/Panini-1 --tensor-parallel-size 1
+
+# SGLang server
+python3 -m sglang.launch_server --model harvadeeplabs/Panini-1 --tp 1
+```
+
+---
+
+## Model Training
+
+Pre-filtered Indian-language SFT datasets are included in `data/train/` (`6,717` train / `353` val). See [training/README.md](training/README.md) for full hardware requirements and multi-node configuration.
+
+```bash
+pip install -r training/requirements.txt
+
+# DeepSpeed ZeRO-2 LoRA (1x 24GB+ GPU)
+bash training/deepspeed_support/train_panini_1_lora.sh
+
+# LLaMA-Factory LoRA (single GPU)
+cd training/llama_factory_support
+HOST_GPU_NUM=1 YAML_FILE=panini_1_lora_sft.yaml bash train_lf_dense.sh
 ```
 
 ---
@@ -218,21 +225,6 @@ curl -X POST http://127.0.0.1:8000/api/translate \
 | `DB_PATH` | `./data/panini.db` | SQLite WAL database path |
 | `RATE_LIMIT_RPM` | `120` | Per-IP sliding-window requests per minute on `/api/*` |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:8000` | Comma-separated allowed CORS origins |
-
----
-
-## Fine-Tuning & Dataset Curation
-
-Pre-filtered Indian-language datasets are included in `data/train/` (`6,717` train / `353` val) and `data/eval/` (`7,070` rubric records). See [training/README.md](training/README.md) for hardware requirements and multi-node setup.
-
-```bash
-# DeepSpeed ZeRO-2 LoRA (1x 24GB+ GPU)
-bash training/deepspeed_support/train_panini_1_lora.sh
-
-# LLaMA-Factory LoRA (single GPU)
-cd training/llama_factory_support
-HOST_GPU_NUM=1 YAML_FILE=panini_1_lora_sft.yaml bash train_lf_dense.sh
-```
 
 ---
 
