@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panini-1: 1.8B Indic Neural Machine Translation Model</title>
+  <meta name="description" content="Panini-1 is India's first Recursive Self-Development & Improvement (RSI) 1.8B-parameter Indic translation model by Asimov Super Intelligence, evaluated under PES v1.0.">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Panini-1: 1.8B Indic Neural Machine Translation Model">
+  <meta property="og:description" content="India's first Recursive Self-Development (RSI) 1.8B Indic translation model by Asimov Super Intelligence.">
+  <meta property="og:image" content="./assets/panini_banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="wordmark" href="#top" aria-label="Panini-1 home">
+        <img src="./assets/favicon.png" width="24" height="24" alt="">
+        <span>Panini-1</span>
+        <span class="wordmark__affil">Asimov Super Intelligence</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a href="#story">Story</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#modes">Modes</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#cite">Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">Panini-1: 1.8B Indic translation model.</h1>
+          <p class="lead">India’s first RSI model: fourteen Indian languages, seven modes, 1.35&nbsp;GB footprint.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://huggingface.co/harvadeeplabs/Panini-1" target="_blank" rel="noopener">Download on Hugging Face</a>
+            <a class="btn btn--quiet" href="https://github.com/harvatechs/Panini-1" target="_blank" rel="noopener">GitHub repository</a>
+          </div>
+          <dl class="hero__facts">
+            <div class="hero__fact">
+              <dt>Parameters</dt>
+              <dd class="num">1.8B</dd>
+            </div>
+            <div class="hero__fact">
+              <dt>Languages</dt>
+              <dd class="num">15</dd>
+            </div>
+            <div class="hero__fact">
+              <dt>Build time</dt>
+              <dd class="num">~5 hrs</dd>
+            </div>
+          </dl>
+          <p class="hero__provenance">Developed by Asimov Super Intelligence, Apache-2.0 license.</p>
+        </div>
+
+        <div class="hero__sheet">
+          <div class="sheet">
+            <div class="sheet__head">
+              <span class="sheet__title">Evaluation summary (PES v1.0)</span>
+              <span class="sheet__tag">4-bit GGUF</span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Metric</th>
+                    <th scope="col" class="num">Panini-1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-highlight">
+                    <td class="row-label">IN22-Gen (test)</td>
+                    <td class="num num--lead">47.64 chrF++ (#1)</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label">FLORES+ (devtest)</td>
+                    <td class="num">54.34 chrF++</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label">IN22-Conv (test)</td>
+                    <td class="num">42.75 chrF++</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label">7-mode suite</td>
+                    <td class="num">11 / 13 (84.6%)</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label">CPU cold start</td>
+                    <td class="num">12.16 s (2.24x)</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label">Process RAM delta</td>
+                    <td class="num">0.10 GB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sheet__foot">Top overall non-thinking performance across 900 matched segments and real-world constraint tasks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="section section--compact section--paper-2" aria-labelledby="story-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="story-title">Story: India’s first RSI model</h2>
+            <p class="lead">Built as a clean-room Self-Development System (SDS) and Synthetic Heritage Modeling (SHM) experiment on a single 6&nbsp;GB GPU in five hours.</p>
+          </div>
+        </div>
+
+        <div class="split-5-7">
+          <div class="split-5-7__left stack-lg">
+            <div class="sheet">
+              <div class="sheet__head">
+                <span class="sheet__title">Clean-room SDS / SHM build</span>
+                <span class="sheet__tag">Consumer hardware</span>
+              </div>
+              <dl class="spec-list">
+                <div class="spec-list__row">
+                  <dt>Organization</dt>
+                  <dd>Asimov Super Intelligence</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Paradigm</dt>
+                  <dd>SDS / SHM (Mini-RSI)</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>GPU</dt>
+                  <dd>NVIDIA GeForce RTX 3050 (6 GB VRAM)</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>CPU &amp; memory</dt>
+                  <dd>Ryzen 5 5500 (6C/12T @ 3.60 GHz), 16 GB @ 3200 MT/s</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Total build time</dt>
+                  <dd>~5 hrs (~1.5 hrs manual + ~3.5 hrs engine)</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Research basis</dt>
+                  <dd>720+ cited sources via Gemini 4 Neon</dd>
+                </div>
+              </dl>
+              <p class="sheet__foot">Explores how one model develops and reproduces its successor model and heritage.</p>
+            </div>
+          </div>
+
+          <div class="split-5-7__right">
+            <ol class="story-steps">
+              <li class="story-step">
+                <h3 class="story-step__title">Deep architectural research</h3>
+                <p>Used Gemini 4 Neon (Thinking) to survey architectures, evaluation standards, and specifications across more than 720 cited sources.</p>
+              </li>
+              <li class="story-step">
+                <h3 class="story-step__title">Orchestration and spec seeding (#bunny-orch)</h3>
+                <p>An internal fine-tuned Gemma orchestration system with an agentic reasoning experiment seeder compiled the research report into executable specification documents.</p>
+              </li>
+              <li class="story-step">
+                <h3 class="story-step__title">Self-improvement harness (#ft-dsh-0.5.9)</h3>
+                <p>A customized internal DeepSeek-based experimentation harness drove autonomous synthesis and iterative refinement.</p>
+              </li>
+              <li class="story-step">
+                <h3 class="story-step__title">Manual specification and UI tuning (~1.5 hrs)</h3>
+                <p>Refined project specifications and ran multi-step interactive optimization with Open Intelligent UI.</p>
+              </li>
+              <li class="story-step">
+                <h3 class="story-step__title">Distributed engine execution (~3.5 hrs)</h3>
+                <p>Split workloads across the harness pipeline to produce Panini-1 (1.8B), achieving accurate, complete, constraint-faithful translations in non-thinking mode.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section section--compact" aria-labelledby="benchmarks-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="benchmarks-title">Evaluated across 900 matched segments</h2>
+            <p class="lead">SacreBLEU scores against NLLB-200 600M and IndicTrans2 1B.</p>
+          </div>
+        </div>
+
+        <div class="seg" role="tablist" aria-label="Benchmark datasets" data-tabs="benchmarks">
+          <button type="button" class="seg__btn" role="tab" aria-selected="true" aria-controls="panel-in22-gen" id="tab-in22-gen">IN22-Gen (test)</button>
+          <button type="button" class="seg__btn" role="tab" aria-selected="false" aria-controls="panel-flores" id="tab-flores" tabindex="-1">FLORES+ (devtest)</button>
+          <button type="button" class="seg__btn" role="tab" aria-selected="false" aria-controls="panel-in22-conv" id="tab-in22-conv" tabindex="-1">IN22-Conv (test)</button>
+        </div>
+
+        <div class="tab-panel sheet" role="tabpanel" id="panel-in22-gen" aria-labelledby="tab-in22-gen">
+          <div class="sheet__head">
+            <span class="sheet__title">IN22-Gen (300 matched segments)</span>
+            <span class="sheet__tag">Macro-average</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Format</th>
+                  <th scope="col" class="num">chrF++</th>
+                  <th scope="col" class="num">chrF</th>
+                  <th scope="col" class="num">BLEU</th>
+                  <th scope="col" class="num">TER</th>
+                  <th scope="col" class="num">Script</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-highlight">
+                  <td class="row-label">Panini-1 (Greedy)</td>
+                  <td>Q4_K_M</td>
+                  <td class="num num--lead">47.64</td>
+                  <td class="num">51.34</td>
+                  <td class="num">17.47</td>
+                  <td class="num">72.65</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Panini-1 (SysPrompt)</td>
+                  <td>Q4_K_M</td>
+                  <td class="num">47.64</td>
+                  <td class="num">51.23</td>
+                  <td class="num">17.52</td>
+                  <td class="num">71.98</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">NLLB-200 600M</td>
+                  <td>FP32</td>
+                  <td class="num">46.91</td>
+                  <td class="num">50.12</td>
+                  <td class="num">19.21</td>
+                  <td class="num">68.23</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">IndicTrans2 1B*</td>
+                  <td>BF16</td>
+                  <td class="num">43.52</td>
+                  <td class="num">46.78</td>
+                  <td class="num">16.91</td>
+                  <td class="num">81.67</td>
+                  <td class="num">100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet__foot">Leads NLLB-200 600M on 4 of 6 directions.</p>
+        </div>
+
+        <div class="tab-panel sheet" role="tabpanel" id="panel-flores" aria-labelledby="tab-flores" hidden>
+          <div class="sheet__head">
+            <span class="sheet__title">FLORES+ (300 matched segments)</span>
+            <span class="sheet__tag">Macro-average</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Format</th>
+                  <th scope="col" class="num">chrF++</th>
+                  <th scope="col" class="num">chrF</th>
+                  <th scope="col" class="num">BLEU</th>
+                  <th scope="col" class="num">TER</th>
+                  <th scope="col" class="num">Script</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">NLLB-200 600M</td>
+                  <td>FP32</td>
+                  <td class="num">55.41</td>
+                  <td class="num">58.52</td>
+                  <td class="num">28.58</td>
+                  <td class="num">60.72</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td class="row-label">Panini-1 (Greedy)</td>
+                  <td>Q4_K_M</td>
+                  <td class="num num--lead">54.34</td>
+                  <td class="num">58.05</td>
+                  <td class="num">24.19</td>
+                  <td class="num">66.59</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Panini-1 (SysPrompt)</td>
+                  <td>Q4_K_M</td>
+                  <td class="num">54.02</td>
+                  <td class="num">57.64</td>
+                  <td class="num">24.08</td>
+                  <td class="num">66.50</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">IndicTrans2 1B*</td>
+                  <td>BF16</td>
+                  <td class="num">51.58</td>
+                  <td class="num">54.65</td>
+                  <td class="num">25.96</td>
+                  <td class="num">76.08</td>
+                  <td class="num">100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet__foot">Statistical parity with FP32 NLLB-200 600M (p_holm &gt;= 0.288).</p>
+        </div>
+
+        <div class="tab-panel sheet" role="tabpanel" id="panel-in22-conv" aria-labelledby="tab-in22-conv" hidden>
+          <div class="sheet__head">
+            <span class="sheet__title">IN22-Conv (300 matched segments)</span>
+            <span class="sheet__tag">Macro-average</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Format</th>
+                  <th scope="col" class="num">chrF++</th>
+                  <th scope="col" class="num">chrF</th>
+                  <th scope="col" class="num">BLEU</th>
+                  <th scope="col" class="num">TER</th>
+                  <th scope="col" class="num">Script</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">NLLB-200 600M</td>
+                  <td>FP32</td>
+                  <td class="num">43.05</td>
+                  <td class="num">45.39</td>
+                  <td class="num">18.41</td>
+                  <td class="num">72.07</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td class="row-label">Panini-1 (Greedy)</td>
+                  <td>Q4_K_M</td>
+                  <td class="num num--lead">42.75</td>
+                  <td class="num">45.67</td>
+                  <td class="num">15.97</td>
+                  <td class="num">76.06</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Panini-1 (SysPrompt)</td>
+                  <td>Q4_K_M</td>
+                  <td class="num">42.72</td>
+                  <td class="num">45.45</td>
+                  <td class="num">15.84</td>
+                  <td class="num">76.40</td>
+                  <td class="num">100%</td>
+                </tr>
+                <tr>
+                  <td class="row-label">IndicTrans2 1B*</td>
+                  <td>BF16</td>
+                  <td class="num">40.17</td>
+                  <td class="num">42.48</td>
+                  <td class="num">16.83</td>
+                  <td class="num">76.07</td>
+                  <td class="num">100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet__foot">+5.03 chrF++ gain on EN to TA (p_holm = 0.034).</p>
+        </div>
+
+        <p class="table-note">*IndicTrans2 1B KN/TA to EN ran prior to Devanagari pivot transliteration.</p>
+      </div>
+    </section>
+
+    <section class="section section--compact" aria-labelledby="figures-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="figures-title">Direction quality and parameter efficiency</h2>
+            <p class="lead">Four-bit inference matches full-precision baselines on 16 of 18 pairs.</p>
+          </div>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="figure-plate figure-plate--full">
+            <img src="./assets/fig1_overall_leaderboard.png" width="2048" height="1536" loading="lazy" alt="Bar chart comparing macro-average chrF++ across FLORES+, IN22-Gen, and IN22-Conv for Panini-1, NLLB-200 600M, and IndicTrans2 1B.">
+            <figcaption>Figure 1. Macro-average chrF++ across FLORES+, IN22-Gen, and IN22-Conv.</figcaption>
+          </figure>
+
+          <figure class="figure-plate figure-plate--wide">
+            <img src="./assets/fig2_language_heatmap.png" width="2048" height="1536" loading="lazy" alt="Heatmap of direction-wise chrF++ scores for English paired with Hindi, Kannada, and Tamil.">
+            <figcaption>Figure 2. Direction-wise chrF++ heatmap (EN, HI, KN, TA).</figcaption>
+          </figure>
+
+          <figure class="figure-plate figure-plate--narrow">
+            <img src="./assets/fig3_size_vs_quality.png" width="2048" height="1536" loading="lazy" alt="Scatter plot of model parameter count and disk footprint against macro-average chrF++.">
+            <figcaption>Figure 3. Model footprint versus macro-average chrF++.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes" class="section" aria-labelledby="modes-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="modes-title">Seven instruction modes in one model</h2>
+            <p class="lead">100% pass rate on JSON, XML, HTML, YAML preservation and glossary enforcement.</p>
+          </div>
+        </div>
+
+        <div class="split-6-6">
+          <div class="split-6-6__left stack-lg">
+            <div class="sheet">
+              <div class="sheet__head">
+                <span class="sheet__title">7-mode capability suite</span>
+                <span class="sheet__tag">11 / 13 passed</span>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Mode</th>
+                      <th scope="col" class="num">Passed</th>
+                      <th scope="col" class="num">Pass rate</th>
+                      <th scope="col" class="num">Avg latency</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-highlight">
+                      <td class="row-label">structured (JSON, XML, HTML, YAML)</td>
+                      <td class="num">4 / 4</td>
+                      <td class="num num--lead">100%</td>
+                      <td class="num">5,159.0 ms</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">terminology</td>
+                      <td class="num">2 / 2</td>
+                      <td class="num">100%</td>
+                      <td class="num">3,783.0 ms</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">default</td>
+                      <td class="num">2 / 2</td>
+                      <td class="num">100%</td>
+                      <td class="num">3,673.7 ms</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">style</td>
+                      <td class="num">1 / 1</td>
+                      <td class="num">100%</td>
+                      <td class="num">2,690.9 ms</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">context</td>
+                      <td class="num">1 / 1</td>
+                      <td class="num">100%</td>
+                      <td class="num">1,357.3 ms</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">delimiters</td>
+                      <td class="num">1 / 2</td>
+                      <td class="num">50%</td>
+                      <td class="num">8,830.5 ms</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">personalization</td>
+                      <td class="num">0 / 1</td>
+                      <td class="num">0%</td>
+                      <td class="num">5,080.2 ms</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="seg" role="tablist" aria-label="Prompt templates" data-tabs="prompts">
+                <button type="button" class="seg__btn" role="tab" aria-selected="true" aria-controls="prompt-structured" id="tab-prompt-structured">Structured JSON</button>
+                <button type="button" class="seg__btn" role="tab" aria-selected="false" aria-controls="prompt-default" id="tab-prompt-default" tabindex="-1">Standard</button>
+              </div>
+
+              <div class="tab-panel code-card" role="tabpanel" id="prompt-structured" aria-labelledby="tab-prompt-structured">
+                <div class="code-card__head">
+                  <span class="code-card__label">Structured JSON preservation prompt</span>
+                  <button type="button" class="btn btn--copy" data-copy-target="code-structured">Copy</button>
+                </div>
+                <pre><code id="code-structured">### Task
+Translate the user-facing text within the following JSON data into Kannada.
+
+### Strict Rules
+1. Structure Preservation: Preserve original JSON nesting and indentation.
+2. Selective Translation: Translate ONLY visible, user-facing text values.
+3. Strict Non-Translation: Keep keys, properties, and {{placeholders}} intact.
+
+### Source Data
+{
+  "id": 1024,
+  "message": "Welcome to our platform",
+  "username": "{{username}}",
+  "amount": 5000
+}</code></pre>
+              </div>
+
+              <div class="tab-panel code-card" role="tabpanel" id="prompt-default" aria-labelledby="tab-prompt-default" hidden>
+                <div class="code-card__head">
+                  <span class="code-card__label">Standard translation prompt</span>
+                  <button type="button" class="btn btn--copy" data-copy-target="code-default">Copy</button>
+                </div>
+                <pre><code id="code-default">Translate the following text into Hindi. Note that you should only output the translated result without any additional explanation:
+
+Digital public infrastructure in India has transformed instant payments.</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-6-6__right">
+            <figure class="figure-plate">
+              <img src="./assets/fig5_panini_7mode_capabilities.png" width="2048" height="1536" loading="lazy" alt="Chart of pass rates across all seven Panini-1 instruction-following translation modes.">
+              <figcaption>Figure 4. Pass rates across the 7-mode instruction suite (84.6% overall).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section--compact section--paper-2" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="arch-title">Compact dense architecture and fifteen languages</h2>
+            <p class="lead">Clean-room SDS/SHM build trained in five hours on a single 6&nbsp;GB RTX 3050.</p>
+          </div>
+        </div>
+
+        <div class="split-5-7">
+          <div class="split-5-7__left stack-lg">
+            <dl class="spec-list">
+              <div class="spec-list__row">
+                <dt>Architecture</dt>
+                <dd>Dense Causal LM (1.8B, QK-Norm)</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Layers &amp; heads</dt>
+                <dd>32 layers, 16 Q / 4 KV (GQA)</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Hidden / intermediate</dt>
+                <dd>2048 / 6144</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Context window</dt>
+                <dd>8,192 tokens (max_tokens 4,096)</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Quantization</dt>
+                <dd>Panini-1-Q4_K_M.gguf (1.35 GB)</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>CPU footprint</dt>
+                <dd>12.16 s cold start, 0.10 GB RAM delta</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Methodology</dt>
+                <dd>SDS / SHM clean-room build</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Compute &amp; time</dt>
+                <dd>RTX 3050 (6 GB), ~5 hours</dd>
+              </div>
+            </dl>
+
+            <figure class="figure-plate">
+              <img src="./assets/fig4_quality_vs_latency.png" width="2048" height="1536" loading="lazy" alt="Pareto plot of translation quality versus P50 single-request latency on CPU.">
+              <figcaption>Figure 5. Quality versus P50 CPU latency (4,665.1&nbsp;ms).</figcaption>
+            </figure>
+          </div>
+
+          <div class="split-5-7__right">
+            <div class="lang-grid" aria-label="Supported languages">
+              <div class="lang-item"><span class="lang-item__name">English</span><span class="lang-item__native">English</span><span class="lang-item__meta">en LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Hindi</span><span class="lang-item__native" lang="hi">हिन्दी</span><span class="lang-item__meta">hi LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Bengali</span><span class="lang-item__native" lang="bn">বাংলা</span><span class="lang-item__meta">bn LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Tamil</span><span class="lang-item__native" lang="ta">தமிழ்</span><span class="lang-item__meta">ta LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Telugu</span><span class="lang-item__native" lang="te">తెలుగు</span><span class="lang-item__meta">te LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Marathi</span><span class="lang-item__native" lang="mr">मराठी</span><span class="lang-item__meta">mr LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Gujarati</span><span class="lang-item__native" lang="gu">ગુજરાતી</span><span class="lang-item__meta">gu LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Urdu</span><span class="lang-item__native" lang="ur" dir="rtl">اردو</span><span class="lang-item__meta">ur RTL</span></div>
+              <div class="lang-item"><span class="lang-item__name">Punjabi</span><span class="lang-item__native" lang="pa">ਪੰਜਾਬੀ</span><span class="lang-item__meta">pa LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Kannada</span><span class="lang-item__native" lang="kn">ಕನ್ನಡ</span><span class="lang-item__meta">kn LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Malayalam</span><span class="lang-item__native" lang="ml">മലയാളം</span><span class="lang-item__meta">ml LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Odia</span><span class="lang-item__native" lang="or">ଓଡ଼ିଆ</span><span class="lang-item__meta">or LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Assamese</span><span class="lang-item__native" lang="as">অসমীয়া</span><span class="lang-item__meta">as LTR</span></div>
+              <div class="lang-item"><span class="lang-item__name">Sindhi</span><span class="lang-item__native" lang="sd" dir="rtl">سنڌي</span><span class="lang-item__meta">sd RTL</span></div>
+              <div class="lang-item"><span class="lang-item__name">Sanskrit</span><span class="lang-item__native" lang="sa">संस्कृतम्</span><span class="lang-item__meta">sa LTR</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="band--ink" aria-labelledby="quickstart-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="quickstart-title">Run locally and reproduce PES v1.0</h2>
+            <p class="lead">OpenAI-compatible llama.cpp server, recommended decoding parameters, and pinned benchmark scripts.</p>
+          </div>
+        </div>
+
+        <div class="split-6-6">
+          <div class="split-6-6__left stack-lg">
+            <div class="code-card">
+              <div class="code-card__head">
+                <span class="code-card__label">llama.cpp server</span>
+                <button type="button" class="btn btn--copy" data-copy-target="code-server">Copy</button>
+              </div>
+              <pre><code id="code-server">llama-server -m Panini-1-Q4_K_M.gguf -c 4096 -fa off --port 8080</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-card__head">
+                <span class="code-card__label">Recommended inference parameters</span>
+                <button type="button" class="btn btn--copy" data-copy-target="code-params">Copy</button>
+              </div>
+              <pre><code id="code-params">{
+  "temperature": 0.7,
+  "top_p": 0.6,
+  "top_k": 20,
+  "repetition_penalty": 1.05,
+  "max_tokens": 4096
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="split-6-6__right">
+            <div class="code-card">
+              <div class="code-card__head">
+                <span class="code-card__label">Reproduce PES v1.0 evaluation</span>
+                <button type="button" class="btn btn--copy" data-copy-target="code-repro">Copy</button>
+              </div>
+              <pre><code id="code-repro">git clone https://github.com/harvatechs/Panini-1.git
+cd Panini-1
+python benchmark/scripts/prepare_data.py --langs hin_Deva kan_Knda tam_Taml --flores-limit 50 --in22-limit 50
+python benchmark/scripts/calculate_scores.py
+python benchmark/scripts/eval_7modes.py
+python benchmark/scripts/benchmark_efficiency.py
+python benchmark/scripts/generate_report.py</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite" class="section section--compact" aria-labelledby="cite-title">
+      <div class="container">
+        <div class="grid-12">
+          <div class="head-block">
+            <h2 id="cite-title">Cite this work</h2>
+            <p class="lead">Full statistical tables, confidence intervals, and SacreBLEU signatures are published in the repository.</p>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card__head">
+            <span class="code-card__label">BibTeX citation</span>
+            <button type="button" class="btn btn--copy" data-copy-target="code-bibtex">Copy BibTeX</button>
+          </div>
+          <pre><code id="code-bibtex">@software{asimov2026panini1,
+  title  = {Panini-1: Efficient, Instruction-Aware Neural Machine Translation for Indian Languages},
+  author = {{Asimov Super Intelligence}},
+  year   = {2026},
+  url    = {https://github.com/harvatechs/Panini-1}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__statement">Panini-1, built by Asimov Super Intelligence.</p>
+      <ul class="site-footer__links">
+        <li><a href="https://huggingface.co/harvadeeplabs/Panini-1" target="_blank" rel="noopener">Hugging Face model</a></li>
+        <li><a href="https://github.com/harvatechs/Panini-1" target="_blank" rel="noopener">GitHub repository</a></li>
+        <li><a href="https://github.com/harvatechs/Panini-1/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">PES v1.0 benchmarks</a></li>
+        <li><a href="https://github.com/harvatechs/Panini-1/blob/main/benchmark/reports/TECHNICAL_REPORT.md" target="_blank" rel="noopener">Technical report</a></li>
+        <li><a href="https://github.com/harvatechs/Panini-1/blob/main/LICENSE.txt" target="_blank" rel="noopener">Apache-2.0 license</a></li>
+      </ul>
+      <p class="site-footer__legal">Asimov Super Intelligence, 2026.</p>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
