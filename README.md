@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/panini_banner.jpg" alt="Panini-1 — India's First RSI Model" width="100%"/>
+
 # Panini (`Panini-1`)
 
 **India's First Recursive Self-Development & Improvement (RSI) Model · Production-Grade NMT for Indian Languages**  
