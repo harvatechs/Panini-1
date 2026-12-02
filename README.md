@@ -2,10 +2,11 @@
 
 # Panini (`Panini-1`)
 
-**Production-Grade Neural Machine Translation for Indian Languages**  
+**India's First Recursive Self-Development & Improvement (RSI) Model · Production-Grade NMT for Indian Languages**  
 *Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · **Made in India** 🇮🇳*
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
+[![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20(SDS%20%2F%20SHM)-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
 [![License](https://img.shields.io/badge/License-Apache--2.0-2563eb.svg)](LICENSE.txt)
 [![CI](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml/badge.svg)](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml)
 [![Made in India](https://img.shields.io/badge/Made%20in-India-f97316.svg)](#-model-introduction)
@@ -29,6 +30,20 @@ The complete platform is **100% Python** and production-ready out of the box:
 * **FastAPI Inference Gateway (`backend/`):** Async REST API with sliding-window per-IP rate limiting, GZip compression, request tracing (`X-Request-ID`, `X-Process-Time-Ms`), bounded concurrency batching, and persistent SQLite WAL caching & history.
 * **Lightweight Streamlit Studio (`ui/app.py`):** Zero-build Python web studio supporting all 7 structured prompt modes, `.txt` batch document translation, SQLite history management, and rubric-based quality inspection.
 * **Pluggable Inference Router (`backend/app/engine.py`):** Routes seamlessly across `llama-server` / vLLM / SGLang (`openai_compat`), in-process GGUF (`llama-cpp-python`), or Hugging Face `transformers`.
+
+---
+
+## Recursive Self-Development & Origin (SDS / SHM)
+
+> **India's First Recursive Self-Development & Improvement (RSI) Model**  
+> **Panini-1** is an experimental research model demonstrating **Self-Development Systems (SDS)** / **Synthetic Heritage Modeling (SHM)**—an autonomous pipeline where one model develops and reproduces its next-generation successor and lineage.
+
+| Build Attribute | Specification |
+| :--- | :--- |
+| **Methodology** | Fine-tuned internal DeepSeek-based harness orchestrating a fine-tuned Gemma-based system for a **clean-room build from scratch** |
+| **Research Paradigm** | **SDS** (Self-Development System) / **SHM** (Synthetic Heritage Modeling) |
+| **Compute Hardware** | Single **NVIDIA GeForce RTX 3050 (6 GB VRAM)** · **AMD Ryzen 5 5500** (6 Cores, 12 Threads @ 3.60 GHz) · **16.0 GB RAM** @ 3200 MT/s |
+| **Total Build Time** | **~5 hours** end-to-end (including **~1.5 hours** of manual model architecture and specification documentation; excluding benchmark evaluation) |
 
 ---
 

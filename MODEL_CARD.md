@@ -32,10 +32,17 @@ tags:
 
 # Panini-1 (`1.8B`)
 
-**Panini-1** is an open-source `1.8B`-parameter multilingual neural machine translation model built and managed by **HarVa Literary & Linguistic Systems Lab (HLLS)**, specialized for **14 Indian languages paired with English**.
+**Panini-1** is India's first **Recursive Self-Development & Improvement (RSI)** model and an open-source `1.8B`-parameter multilingual neural machine translation model built and managed by **HarVa Literary & Linguistic Systems Lab (HLLS)**, specialized for **14 Indian languages paired with English**.
 
 * **GitHub Platform & Studio:** [harvatechs/Panini-1](https://github.com/harvatechs/Panini-1)
 * **License:** Apache-2.0
+
+### Experimental Origin: SDS / SHM
+
+This is an experimental model built using **Self-Development System (SDS)** / **Synthetic Heritage Modeling (SHM)**—a research paradigm exploring how one model can autonomously develop and reproduce its next-generation successor and heritage. It was constructed as a **clean-room build from scratch** via an internal fine-tuned DeepSeek-based harness system orchestrating a fine-tuned Gemma-based system on consumer hardware:
+
+- **Hardware:** Single **NVIDIA GeForce RTX 3050 (6 GB VRAM)** · **AMD Ryzen 5 5500** (6 Cores, 12 Threads @ 3.60 GHz) · **16.0 GB RAM** @ 3200 MT/s
+- **Build Time:** **~5 hours** total (including **~1.5 hours** of manual model architecture and specification documentation; excluding benchmark evaluation)
 
 ---
 
