@@ -1,0 +1,8 @@
+mode,test_cases,passed,pass_rate_pct,avg_latency_ms
+context,1,1,100.0,1357.3
+default,2,2,100.0,3673.7
+delimiters,2,1,50.0,8830.5
+personalization,1,0,0.0,5080.2
+structured,4,4,100.0,5159.0
+style,1,1,100.0,2690.9
+terminology,2,2,100.0,3783.0

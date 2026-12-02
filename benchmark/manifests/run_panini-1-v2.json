@@ -1,0 +1,15 @@
+{
+  "run_name": "panini-1-v2",
+  "adapter": "panini",
+  "model_id": "harvadeeplabs/Panini-1",
+  "model_revision": "f40a95d1c793",
+  "deterministic": true,
+  "beams": 4,
+  "batch_size": 1,
+  "total_segments": 900,
+  "total_failures": 0,
+  "elapsed_s": 4554.5,
+  "peak_vram_gb": 0.0,
+  "hardware": "NVIDIA GeForce RTX 3050",
+  "platform": "Windows-10-10.0.26200-SP0"
+}

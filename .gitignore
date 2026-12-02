@@ -16,3 +16,6 @@ env.txt
 *.log
 .env
 .DS_Store
+benchmark/data/
+benchmark/predictions/
+benchmark/logs/

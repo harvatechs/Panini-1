@@ -62,14 +62,22 @@ flowchart LR
 
 ---
 
-## Benchmark Data
+## Benchmark Results (`PES v1.0`)
 
-> **Benchmark Data: Coming Soon**  
-> Comprehensive evaluation results across **FLORES-200 (Indic 14 languages + English)** and **Panini QA** rubric benchmarks are currently being finalized by **HLLS** and will be published here shortly.
+**Panini-1 (`1.8B Q4_K_M`)** was evaluated under the **Panini Evaluation Suite (PES v1.0)** across **FLORES+ (`devtest`)**, **IN22-Gen (`test`)**, and **IN22-Conv (`test`)** (`6` bidirectional pairs: `eng_Latn ↔ hin_Deva, kan_Knda, tam_Taml`; `50` matched segments/direction/dataset = `900` segments/model):
 
-Curated Indic evaluation rubrics (`7,070` records) are already included in `data/eval/`:
-* `data/eval/indic_flores_33langs_rubric.jsonl` (`5,656` records)
-* `data/eval/indic_flores_low_resource_rubric.jsonl` (`1,414` records)
+| Benchmark | Panini-1 (`1.8B Q4_K_M`) | NLLB-200 Distilled (`600M`) | IndicTrans2 (`1B`)* | Key Finding |
+| :--- | ---: | ---: | ---: | :--- |
+| **IN22-Gen (`test`)** | **47.64** chrF++ | 46.91 chrF++ | 43.52 chrF++ | **#1** on Indian-origin general domain |
+| **FLORES+ (`devtest`)** | 54.34 chrF++ | **55.41** chrF++ | 51.58 chrF++ | Statistical parity (`p_holm >= 0.288` on 6/6 pairs) |
+| **IN22-Conv (`test`)** | 42.75 chrF++ | **43.05** chrF++ | 40.17 chrF++ | **`+5.03 chrF++`** significant gain on `EN -> TA` (`p_holm = 0.034`) |
+
+- **7-Mode Instruction Following:** **`84.6%` (`11/13`)** overall, with **`100%`** on **Structured Data (`4/4`: JSON, XML, HTML, YAML)**, **Terminology (`2/2`)**, **Default Fidelity (`2/2`)**, **Style (`1/1`)**, and **Context (`1/1`)**.
+- **Deployment Efficiency:** **`12.16 s`** cold start (2.24× faster than NLLB-200 600M) and **`0.10 GB`** Python process RAM delta.
+
+See **[BENCHMARKS.md](BENCHMARKS.md)** and **[TECHNICAL_REPORT.md](benchmark/reports/TECHNICAL_REPORT.md)** for full direction-wise tables, paired bootstrap confidence intervals, visualizations, and citations.
+
+*\*`IndicTrans2 (1B)` `EN -> HI/KN/TA` and `HI -> EN` (`600` segments) are complete; `KN/TA -> EN` (`300` segments) ran prior to Devanagari pivot transliteration and could not be re-run due to `2.41 GB` available host RAM.*
 
 ---
 

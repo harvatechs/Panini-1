@@ -1,0 +1,15 @@
+{
+  "run_name": "indictrans2-1b",
+  "adapter": "indictrans2",
+  "model_id": "ai4bharat/indictrans2-indic-en-1B",
+  "model_revision": "ac3daf0ecd37be3b6957764a9179ab2b07fa9d6a",
+  "deterministic": true,
+  "beams": 1,
+  "batch_size": 16,
+  "total_segments": 450,
+  "total_failures": 0,
+  "elapsed_s": 3198.13,
+  "peak_vram_gb": 0.0,
+  "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "platform": "Windows-10-10.0.26200-SP0"
+}

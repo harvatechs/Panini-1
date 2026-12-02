@@ -1,0 +1,182 @@
+{
+  "flores_plus": {
+    "dataset": "openlanguagedata/flores_plus",
+    "revision": "286d1e920e5ad8cf3a5bbbb5baac111d13d082de",
+    "files": {
+      "data\\flores_plus\\dev\\eng_Latn__hin_Deva.jsonl": {
+        "count": 100,
+        "sha256": "812b73d26dee4ab824410b5a2d557f22aa6ee80ee9e5307fa03ab6d79a3c875c"
+      },
+      "data\\flores_plus\\dev\\hin_Deva__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "ae8fd0711155d0ad3247b75970933daef1d94d3e588f05377bc8e8f7ee840acc"
+      },
+      "data\\flores_plus\\dev\\eng_Latn__kan_Knda.jsonl": {
+        "count": 100,
+        "sha256": "56828cb9c12b2c8c0adae09c1155225019ed23bb44c47831c61b37a95866cd91"
+      },
+      "data\\flores_plus\\dev\\kan_Knda__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "85e0f94c015f0062b8c796a07e831755e401ddd5be37b286dcc853b6ae227193"
+      },
+      "data\\flores_plus\\dev\\eng_Latn__tam_Taml.jsonl": {
+        "count": 100,
+        "sha256": "fa1d445fbf72a146f2509a00fb3bfc6c0171afd56eac929b73f52102a90152bd"
+      },
+      "data\\flores_plus\\dev\\tam_Taml__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "4882bc948538a1d79e49207ad8dfa420424e677343abe5aa3f5e803086e1a36a"
+      },
+      "data\\flores_plus\\devtest\\eng_Latn__hin_Deva.jsonl": {
+        "count": 100,
+        "sha256": "a05584e446bc98bc6cda3c01cf4401a38df35f154bb0b302717827f73fd32bae"
+      },
+      "data\\flores_plus\\devtest\\hin_Deva__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "d03e455caeddac749aadadb2bae5b2eb888a8f79825518f9be4cdca8b3a628cf"
+      },
+      "data\\flores_plus\\devtest\\eng_Latn__kan_Knda.jsonl": {
+        "count": 100,
+        "sha256": "278b8e6e26fe4ab2c0c94dbb629c1d1c3997d1b531663f30d4ff700eaabb9383"
+      },
+      "data\\flores_plus\\devtest\\kan_Knda__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "dbfe76e6c231fbffa47db266c8debe08eea489e0e9ef9dd45f35a4bad48655c6"
+      },
+      "data\\flores_plus\\devtest\\eng_Latn__tam_Taml.jsonl": {
+        "count": 100,
+        "sha256": "49c2884cc4cfbaa738b95c64ea1bf661a005e405d581f87c8584ba1debc4af0d"
+      },
+      "data\\flores_plus\\devtest\\tam_Taml__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "fda92cf3c8e6dc2b85c507fb5374f688484843ebed2ad0e3212d3f426e597195"
+      }
+    }
+  },
+  "in22_gen": {
+    "dataset": "ai4bharat/IN22-Gen",
+    "revision": "e042ab3d3063110b1a85efa0a59bdbf8553bb928",
+    "split": "test",
+    "columns": [
+      "asm_Beng",
+      "ben_Beng",
+      "brx_Deva",
+      "bucket",
+      "context",
+      "doi_Deva",
+      "domain",
+      "eng_Latn",
+      "gom_Deva",
+      "guj_Gujr",
+      "hin_Deva",
+      "kan_Knda",
+      "kas_Arab",
+      "mai_Deva",
+      "mal_Mlym",
+      "mar_Deva",
+      "mni_Mtei",
+      "npi_Deva",
+      "num_words",
+      "ory_Orya",
+      "pan_Guru",
+      "san_Deva",
+      "sat_Olck",
+      "snd_Deva",
+      "source",
+      "tam_Taml",
+      "tel_Telu",
+      "urd_Arab",
+      "url"
+    ],
+    "files": {
+      "data\\in22_gen\\test\\eng_Latn__hin_Deva.jsonl": {
+        "count": 100,
+        "sha256": "f52a06315a332ff4ece449cbacee059fd729d8c52d20d1255e28aab9b8083dcd"
+      },
+      "data\\in22_gen\\test\\hin_Deva__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "ca5b1cf565fd166c2692a36d8474e5728655fd06d72a826777edef36170c714d"
+      },
+      "data\\in22_gen\\test\\eng_Latn__kan_Knda.jsonl": {
+        "count": 100,
+        "sha256": "ed78c2dd90e16c066525d123410aa697ceb1fe8a5bc11bb6ee901219554998ab"
+      },
+      "data\\in22_gen\\test\\kan_Knda__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "a5d01a04dc426eada4a58cd2f3adb14b1f888ad2e88879b6ce0e2da0d76b716c"
+      },
+      "data\\in22_gen\\test\\eng_Latn__tam_Taml.jsonl": {
+        "count": 100,
+        "sha256": "6ed35c456cbab07f88607d0b19ac4d2d3cc32a56f27413f347fa1eb6d5becd26"
+      },
+      "data\\in22_gen\\test\\tam_Taml__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "beaf8743445205709527f269441afe812093e00d9e76937be0acbdbde51529c8"
+      }
+    }
+  },
+  "in22_conv": {
+    "dataset": "ai4bharat/IN22-Conv",
+    "revision": "18cd45870ff0a9e65df9b80dbbcc615eec0e4899",
+    "split": "test",
+    "columns": [
+      "asm_Beng",
+      "ben_Beng",
+      "brx_Deva",
+      "doc_id",
+      "doi_Deva",
+      "domain",
+      "eng_Latn",
+      "gom_Deva",
+      "guj_Gujr",
+      "hin_Deva",
+      "kan_Knda",
+      "kas_Arab",
+      "mai_Deva",
+      "mal_Mlym",
+      "mar_Deva",
+      "mni_Mtei",
+      "npi_Deva",
+      "ory_Orya",
+      "pan_Guru",
+      "prompt",
+      "san_Deva",
+      "sat_Olck",
+      "scenario",
+      "sent_id",
+      "snd_Deva",
+      "speaker",
+      "tam_Taml",
+      "tel_Telu",
+      "topic",
+      "turn",
+      "urd_Arab"
+    ],
+    "files": {
+      "data\\in22_conv\\test\\eng_Latn__hin_Deva.jsonl": {
+        "count": 100,
+        "sha256": "27070a04b9d128aeed04641eac893c24eaff158e4ef4b2c4f6af52083483e386"
+      },
+      "data\\in22_conv\\test\\hin_Deva__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "16fc241e33d4b698568968c0ef58a752085982066e71f654f4712dea2e4fd57c"
+      },
+      "data\\in22_conv\\test\\eng_Latn__kan_Knda.jsonl": {
+        "count": 100,
+        "sha256": "d41486e70e9cade0ff8602d7663b081a30628bbfcef6f6b22a461bbfc91858df"
+      },
+      "data\\in22_conv\\test\\kan_Knda__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "32b85b1f040f0e981cf138ea8ae0210ab933a06bc1e6ce984ad0532af6da600a"
+      },
+      "data\\in22_conv\\test\\eng_Latn__tam_Taml.jsonl": {
+        "count": 100,
+        "sha256": "59b9f5c1da654eefe628647e9477cba6159234c1faab6f7c867a4b0e3a87f371"
+      },
+      "data\\in22_conv\\test\\tam_Taml__eng_Latn.jsonl": {
+        "count": 100,
+        "sha256": "66540fe7596f0170c41a8f9a6a2cb881e49c7e87a5924e2ba7b39240a0cc2a84"
+      }
+    }
+  }
+}
