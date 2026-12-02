@@ -6,7 +6,7 @@
 *Developed by **Asimov Super Intelligence** · **Made in India** 🇮🇳*
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
-[![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20(SDS%20%2F%20SHM)-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
+[![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
 [![License](https://img.shields.io/badge/License-Apache--2.0-2563eb.svg)](LICENSE.txt)
 [![CI](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml/badge.svg)](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml)
 [![Made in India](https://img.shields.io/badge/Made%20in-India-f97316.svg)](#-model-introduction)
