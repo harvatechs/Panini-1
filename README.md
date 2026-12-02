@@ -3,7 +3,7 @@
 # Panini (`Panini-1`)
 
 **India's First Recursive Self-Development & Improvement (RSI) Model · Production-Grade NMT for Indian Languages**  
-*Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · **Made in India** 🇮🇳*
+*Developed by **Asimov Super Intelligence** · **Made in India** 🇮🇳*
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
 [![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20(SDS%20%2F%20SHM)-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
