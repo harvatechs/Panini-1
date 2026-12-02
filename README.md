@@ -13,7 +13,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-ff4b4b.svg)](https://streamlit.io/)
 
-[🤗 Model Weights](https://huggingface.co/harvadeeplabs/Panini-1) · [Model Card](MODEL_CARD.md) · [Training Guide](training/README.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
+[🤗 Model Weights](https://huggingface.co/harvadeeplabs/Panini-1) · [Model Card](MODEL_CARD.md) · [Benchmarks](BENCHMARKS.md) · [Technical Report](benchmark/reports/TECHNICAL_REPORT.md) · [Training Guide](training/README.md) · [Citation](CITATION.cff)
 
 </div>
 
@@ -66,6 +66,10 @@ flowchart LR
 
 **Panini-1 (`1.8B Q4_K_M`)** was evaluated under the **Panini Evaluation Suite (PES v1.0)** across **FLORES+ (`devtest`)**, **IN22-Gen (`test`)**, and **IN22-Conv (`test`)** (`6` bidirectional pairs: `eng_Latn ↔ hin_Deva, kan_Knda, tam_Taml`; `50` matched segments/direction/dataset = `900` segments/model):
 
+<p align="center">
+  <img src="benchmark/figures/fig1_overall_leaderboard.png" alt="Competitive Translation Quality Across Benchmarks" width="820"/>
+</p>
+
 | Benchmark | Panini-1 (`1.8B Q4_K_M`) | NLLB-200 Distilled (`600M`) | IndicTrans2 (`1B`)* | Key Finding |
 | :--- | ---: | ---: | ---: | :--- |
 | **IN22-Gen (`test`)** | **47.64** chrF++ | 46.91 chrF++ | 43.52 chrF++ | **#1** on Indian-origin general domain |
@@ -75,7 +79,30 @@ flowchart LR
 - **7-Mode Instruction Following:** **`84.6%` (`11/13`)** overall, with **`100%`** on **Structured Data (`4/4`: JSON, XML, HTML, YAML)**, **Terminology (`2/2`)**, **Default Fidelity (`2/2`)**, **Style (`1/1`)**, and **Context (`1/1`)**.
 - **Deployment Efficiency:** **`12.16 s`** cold start (2.24× faster than NLLB-200 600M) and **`0.10 GB`** Python process RAM delta.
 
-See **[BENCHMARKS.md](BENCHMARKS.md)** and **[TECHNICAL_REPORT.md](benchmark/reports/TECHNICAL_REPORT.md)** for full direction-wise tables, paired bootstrap confidence intervals, visualizations, and citations.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="benchmark/figures/fig2_language_heatmap.png" alt="Direction-Wise chrF++ Heatmap" width="100%"/><br/>
+      <sub><b>Figure 2:</b> FLORES+ direction-wise chrF++ heatmap</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="benchmark/figures/fig5_panini_7mode_capabilities.png" alt="Panini-1 7-Mode Capabilities" width="100%"/><br/>
+      <sub><b>Figure 3:</b> 7-Mode instruction-following pass rates</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="benchmark/figures/fig3_size_vs_quality.png" alt="Parameter Efficiency" width="100%"/><br/>
+      <sub><b>Figure 4:</b> Parameter efficiency (Model Size vs. chrF++)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="benchmark/figures/fig4_quality_vs_latency.png" alt="Quality vs Latency Pareto Frontier" width="100%"/><br/>
+      <sub><b>Figure 5:</b> Quality vs. P50 single-request latency</sub>
+    </td>
+  </tr>
+</table>
+
+See **[BENCHMARKS.md](BENCHMARKS.md)**, **[TECHNICAL_REPORT.md](benchmark/reports/TECHNICAL_REPORT.md)**, and **[Raw Scores](benchmark/scores/translation_scores.csv)** for full direction-wise tables, paired bootstrap confidence intervals, manifests, and citations.
 
 *\*`IndicTrans2 (1B)` `EN -> HI/KN/TA` and `HI -> EN` (`600` segments) are complete; `KN/TA -> EN` (`300` segments) ran prior to Devanagari pivot transliteration and could not be re-run due to `2.41 GB` available host RAM.*
 
