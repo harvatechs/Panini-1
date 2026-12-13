@@ -96,7 +96,26 @@ flowchart LR
 
 ## Benchmark Results (`PES v1.0`)
 
-*Benchmark results across FLORES-200 (14 Indian languages + English) and Panini QA rubrics are coming soon.*
+Evaluated on **900 matched segments per model** (`50` segments/direction × `6` bidirectional pairs: `eng_Latn ↔ hin_Deva, kan_Knda, tam_Taml`) across **FLORES+ (`devtest`)**, **IN22-Gen (`test`)**, and **IN22-Conv (`test`)**. Full breakdown in [BENCHMARKS.md](BENCHMARKS.md) and [Technical Report](benchmark/reports/TECHNICAL_REPORT.md).
+
+* **#1 on Indian-Origin General Domain (`IN22-Gen`):** **Panini-1 (`1.8B Q4_K_M`)** achieves **`47.64 chrF++`** (`51.34 chrF`), outperforming **NLLB-200 Distilled (600M)** (`46.91`) and **IndicTrans2 (1B)** (`43.52`).
+* **Conversational Tamil (`IN22-Conv`):** **`+5.03 chrF++`** over NLLB-200 600M on `eng_Latn -> tam_Taml` (`39.33` vs. `34.30`; `p_holm = 0.034`).
+* **Deployment Footprint:** **`12.16 s`** cold start (`2.24×` faster than NLLB-200 600M's `27.28 s`) with **`0.10 GB`** Python process RAM delta (vs. `1.72 GB`).
+* **7-Mode Instruction Following:** **`84.6%` (`11/13`)** overall pass rate, including **`100%`** on Structured Data (`4/4`: JSON, XML, HTML, YAML), Terminology (`2/2`), Default Negation/Numeric Fidelity (`2/2`), Style (`1/1`), and Context (`1/1`).
+
+### Competitive Quality (`chrF++` ↑)
+
+| Dataset (300 segs/model) | Panini-1 (`Q4_K_M`, Greedy) | Panini-1 (`Q4_K_M`, SysPrompt) | NLLB-200 600M (`FP32`) | IndicTrans2 1B (`BF16`) |
+| :--- | ---: | ---: | ---: | ---: |
+| **FLORES+ (`devtest`)** | 54.34 | 54.02 | **55.41** | 51.58 |
+| **IN22-Gen (`test`)** | **47.64** | **47.64** | 46.91 | 43.52 |
+| **IN22-Conv (`test`)** | 42.75 | 42.72 | **43.05** | 40.17 |
+
+![Competitive Quality Leaderboard](assets/benchmarks/fig1_leaderboard.png)
+![Direction-Wise chrF++ Heatmap](assets/benchmarks/fig2_heatmap.png)
+![Parameter Efficiency](assets/benchmarks/fig3_efficiency.png)
+![Quality vs P50 Latency Pareto Frontier](assets/benchmarks/fig4_latency.png)
+![Panini-1 7-Mode Capability Suite](assets/benchmarks/fig5_7modes.png)
 
 Curated Indic evaluation rubrics (`7,070` records) are included in `data/eval/`:
 * `data/eval/indic_flores_33langs_rubric.jsonl` (`5,656` records)
