@@ -81,8 +81,7 @@ flowchart LR
 
 ## Benchmark Data
 
-> **Benchmark Data: Coming Soon**  
-> Standardized evaluation scores across **FLORES-200 (14 Indian languages + English)** and **Panini QA** rubric benchmarks will be published here once finalized.
+*Benchmark results across FLORES-200 (14 Indian languages + English) and Panini QA rubrics are coming soon.*
 
 Curated Indic evaluation rubrics (`7,070` records) are included in `data/eval/`:
 * `data/eval/indic_flores_33langs_rubric.jsonl` (`5,656` records)
