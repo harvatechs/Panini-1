@@ -49,15 +49,15 @@ The repository provides:
 
 ---
 
-## Recursive Self-Development & Origin (SDS / SHM)
+## Recursive Self-Development & Origin (SDS / Self-Development System)
 
 > **India's First Recursive Self-Development & Improvement (RSI) Model**  
-> **Panini-1** is an experimental research model demonstrating **Self-Development Systems (SDS)** / **Synthetic Heritage Modeling (SHM)**—an autonomous pipeline where one model develops and reproduces its next-generation successor and lineage.
+> **Panini-1** is an experimental research model demonstrating **Self-Development Systems (SDS)** / **Self-Development System**—an autonomous pipeline where one model develops and reproduces its next-generation successor and lineage.
 
 | Build Attribute | Specification |
 | :--- | :--- |
 | **Methodology** | Fine-tuned internal DeepSeek-based harness orchestrating a fine-tuned Gemma-based system for a **clean-room build from scratch** |
-| **Research Paradigm** | **SDS** (Self-Development System) / **SHM** (Synthetic Heritage Modeling) |
+| **Research Paradigm** | **SDS** (Self-Development System) / **Self-Development System** (Self-Development System) |
 | **Compute Hardware** | Single **NVIDIA GeForce RTX 3050 (6 GB VRAM)** · **AMD Ryzen 5 5500** (6 Cores, 12 Threads @ 3.60 GHz) · **16.0 GB RAM** @ 3200 MT/s |
 | **Total Build Time** | **~5 hours** end-to-end (including **~1.5 hours** of manual model architecture and specification documentation; excluding benchmark evaluation) |
 
