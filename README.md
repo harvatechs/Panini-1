@@ -1,34 +1,50 @@
 <div align="center">
 
+![Panini-1](assets/panini-1-banner.png)
+
 # Panini (`Panini-1`)
 
-**Production-Grade Neural Machine Translation for Indian Languages**  
-*Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · **Made in India** 🇮🇳*
+**Neural Machine Translation Platform for Indian Languages**  
+*Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · Made in India*
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
 [![License](https://img.shields.io/badge/License-Apache--2.0-2563eb.svg)](LICENSE.txt)
 [![CI](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml/badge.svg)](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml)
-[![Made in India](https://img.shields.io/badge/Made%20in-India-f97316.svg)](#-model-introduction)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-ff4b4b.svg)](https://streamlit.io/)
 
-[🤗 Model Weights](https://huggingface.co/harvadeeplabs/Panini-1) · [Model Card](MODEL_CARD.md) · [Training Guide](training/README.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
+[Model Weights (HF)](https://huggingface.co/harvadeeplabs/Panini-1) · [Model Card](MODEL_CARD.md) · [Training Guide](training/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
 ---
 
-## Model Introduction
+## Overview
 
-**Panini** (`Panini-1`) is an open-source, `1.8B`-parameter neural machine translation model and production platform developed by **HarVa Literary & Linguistic Systems Lab (HLLS)**, **Made in India** 🇮🇳.
+**Panini** (`Panini-1`) is an open-source, `1.8B`-parameter neural machine translation model and Python runtime platform developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** for **14 Indian languages paired with English**.
 
-Named after the ancient Indian grammarian Pāṇini, **Panini-1** is purpose-built for **14 Indian languages paired with English**, combining high-accuracy translation with strict instruction-following across terminology glossaries, register/style control, structured data preservation (`JSON`/`YAML`/`XML`/`HTML`), and context-aware translation.
+The repository provides:
+* **FastAPI Inference Gateway (`backend/`):** REST API with sliding-window per-IP rate limiting, GZip compression, request tracing (`X-Request-ID`, `X-Process-Time-Ms`), bounded-concurrency batching, and SQLite WAL caching and history.
+* **Streamlit Studio (`ui/app.py`):** Python web interface supporting 7 structured translation prompt modes, `.txt` batch translation, translation history, and rubric-based quality inspection.
+* **Inference Router (`backend/app/engine.py`):** Supports `llama-server` / vLLM / SGLang (`openai_compat`), in-process GGUF (`llama-cpp-python`), and Hugging Face `transformers`.
+* **Training & Evaluation (`training/`, `data/`, `eval/`):** DeepSpeed ZeRO-2/ZeRO-3 and LLaMA-Factory LoRA pipelines alongside curated Indic SFT splits (`6,717` train / `353` val) and rubric evaluation sets (`7,070` records).
 
-The complete platform is **100% Python** and production-ready out of the box:
-* **FastAPI Inference Gateway (`backend/`):** Async REST API with sliding-window per-IP rate limiting, GZip compression, request tracing (`X-Request-ID`, `X-Process-Time-Ms`), bounded concurrency batching, and persistent SQLite WAL caching & history.
-* **Lightweight Streamlit Studio (`ui/app.py`):** Zero-build Python web studio supporting all 7 structured prompt modes, `.txt` batch document translation, SQLite history management, and rubric-based quality inspection.
-* **Pluggable Inference Router (`backend/app/engine.py`):** Routes seamlessly across `llama-server` / vLLM / SGLang (`openai_compat`), in-process GGUF (`llama-cpp-python`), or Hugging Face `transformers`.
+---
+
+## Architecture Note (`Laplace-1` & `hunyuan-dense`)
+
+> **Runtime Compatibility Note:**  
+> This release uses the `hunyuan-dense` GGUF architecture key because `llama-server` currently encounters weight-loading issues with our custom causal decoder-only architecture (**Laplace-1**). An updated release using native **Laplace-1** weights is scheduled over the next few months.
+
+---
+
+## Self-Development System
+
+**Panini-1** is built using an internal **Self-Development System** designed for deterministic, repeatable model engineering:
+
+1. **Skill-Based Instruction Manual:** Model-building procedures, data curation rules, training configurations, and verification checks are codified as structured, skill-like documentation so the fine-tuned model can execute the build workflow step by step.
+2. **Negative Feedback Loop (Custom Logging):** A custom logging mechanism records deviations, failed checks, and metric gaps during each build cycle. These logs automatically feed back into the documentation and build configuration, iterating until all target metrics and exact numerical specifications are satisfied.
 
 ---
 
@@ -52,22 +68,23 @@ flowchart LR
 |---|---|
 | **Model Repository** | [`harvadeeplabs/Panini-1`](https://huggingface.co/harvadeeplabs/Panini-1) |
 | **Organization** | HarVa Literary & Linguistic Systems Lab (HLLS) |
-| **Architecture** | Dense Causal LM (`1.8B` parameters, QK-Norm enabled) |
+| **Target Architecture** | **Laplace-1** (custom causal decoder-only; packaged with `hunyuan-dense` GGUF key for `llama-server` compatibility) |
+| **Parameter Count** | `~1.79B` (`1,791,080,448` exact parameters across `354` tensors) |
 | **Hidden / Intermediate Size** | `2048` / `6144` |
 | **Attention Heads (Q / KV)** | `16` query heads / `4` key-value heads (GQA) |
 | **Transformer Layers** | `32` |
 | **Context Window** | `8192` tokens (`max_tokens`: `4096`) |
 | **Recommended Sampling** | `temperature=0.7`, `top_p=0.6`, `top_k=20`, `repetition_penalty=1.05` |
-| **License** | Apache-2.0 (Code & Weights) |
+| **License** | Apache-2.0 |
 
 ---
 
 ## Benchmark Data
 
 > **Benchmark Data: Coming Soon**  
-> Comprehensive evaluation results across **FLORES-200 (Indic 14 languages + English)** and **Panini QA** rubric benchmarks are currently being finalized by **HLLS** and will be published here shortly.
+> Standardized evaluation scores across **FLORES-200 (14 Indian languages + English)** and **Panini QA** rubric benchmarks will be published here once finalized.
 
-Curated Indic evaluation rubrics (`7,070` records) are already included in `data/eval/`:
+Curated Indic evaluation rubrics (`7,070` records) are included in `data/eval/`:
 * `data/eval/indic_flores_33langs_rubric.jsonl` (`5,656` records)
 * `data/eval/indic_flores_low_resource_rubric.jsonl` (`1,414` records)
 
@@ -75,7 +92,7 @@ Curated Indic evaluation rubrics (`7,070` records) are already included in `data
 
 ## Supported Languages (15)
 
-Strict allowlist validation is enforced at both the API schema layer (`backend/app/languages.py`) and UI layer. Any unsupported language code returns HTTP `422 Unprocessable Entity`.
+Language validation is enforced in `backend/app/languages.py`; unsupported language codes return HTTP `422`.
 
 | Code | Language | Native Name | Script | Direction |
 |---|---|---|---|---|
@@ -103,26 +120,26 @@ Implemented in `backend/app/prompts.py`:
 
 | Mode | Purpose | Required / Optional Fields |
 |---|---|---|
-| `default` | Direct translation with zero extra commentary | `source_text`, `source_lang`, `target_lang` |
-| `terminology` | Enforces exact domain glossary mappings | `glossary`: `[{"source": "...", "target": "..."}]` |
-| `style` | Enforces register or tone (e.g. formal newsroom) | `target_style`: `"Formal newsroom register"` |
-| `personalization` | Applies ordered user-defined translation rules | `preferences`: `["Rule 1", "Rule 2"]` |
-| `delimiters` | Preserves exact delimiter counts and positions | `source_text` containing delimiters |
-| `structured` | Translates user-facing strings inside structured payloads while locking keys, tags, and placeholders (`{{var}}`, `%s`, `${var}`) | `format_type`: `"JSON" \| "YAML" \| "XML" \| "HTML"` |
-| `context` | Conditions translation on domain/speaker background | `background_text`: `"..."` |
+| `default` | Direct translation without commentary | `source_text`, `source_lang`, `target_lang` |
+| `terminology` | Enforces domain glossary mappings | `glossary`: `[{"source": "...", "target": "..."}]` |
+| `style` | Enforces register or tone | `target_style`: `"Formal newsroom register"` |
+| `personalization` | Applies ordered translation rules | `preferences`: `["Rule 1", "Rule 2"]` |
+| `delimiters` | Preserves delimiter counts and positions | `source_text` containing delimiters |
+| `structured` | Translates user-facing text inside structured data while preserving keys, tags, and placeholders (`{{var}}`, `%s`, `${var}`) | `format_type`: `"JSON" \| "YAML" \| "XML" \| "HTML"` |
+| `context` | Conditions translation on background text | `background_text`: `"..."` |
 
 ---
 
 ## Inference and Deployment
 
-### 1. Download `Panini-1` Weights
+### 1. Download Weights
 Download `Panini-1-Q4_K_M.gguf` from [`harvadeeplabs/Panini-1`](https://huggingface.co/harvadeeplabs/Panini-1) into `models/`:
 
 ```bash
 huggingface-cli download harvadeeplabs/Panini-1 Panini-1-Q4_K_M.gguf --local-dir models
 ```
 
-### 2. Local Platform Setup (FastAPI + Streamlit)
+### 2. Local Setup (FastAPI + Streamlit)
 ```bash
 git clone https://github.com/harvatechs/Panini-1.git
 cd Panini-1
@@ -132,7 +149,7 @@ source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
 ```
 
-* **Windows (all-in-one):**
+* **Windows:**
   ```powershell
   .\start.ps1
   ```
@@ -142,9 +159,9 @@ pip install -r backend/requirements.txt
   uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000 &
   streamlit run ui/app.py --server.port 8501
   ```
-* **Access:**
-  * **Streamlit Studio:** `http://127.0.0.1:8501`
-  * **FastAPI Swagger Docs:** `http://127.0.0.1:8000/docs`
+* **Endpoints:**
+  * Streamlit UI: `http://127.0.0.1:8501`
+  * FastAPI Swagger: `http://127.0.0.1:8000/docs`
 
 ### 3. Docker Compose
 Ensure `models/Panini-1-Q4_K_M.gguf` is present in `./models/` and run:
@@ -152,15 +169,15 @@ Ensure `models/Panini-1-Q4_K_M.gguf` is present in `./models/` and run:
 docker compose up --build -d
 ```
 
-### 4. Standalone `llama.cpp`, `vLLM`, `SGLang`, or `transformers`
+### 4. Standalone Inference Servers
 ```bash
 # llama.cpp server
 llama-server -m models/Panini-1-Q4_K_M.gguf --jinja -c 8192 --port 8080
 
-# vLLM OpenAI-compatible server
+# vLLM
 vllm serve harvadeeplabs/Panini-1 --tensor-parallel-size 1
 
-# SGLang server
+# SGLang
 python3 -m sglang.launch_server --model harvadeeplabs/Panini-1 --tp 1
 ```
 
@@ -168,7 +185,7 @@ python3 -m sglang.launch_server --model harvadeeplabs/Panini-1 --tp 1
 
 ## Model Training
 
-Pre-filtered Indian-language SFT datasets are included in `data/train/` (`6,717` train / `353` val). See [training/README.md](training/README.md) for full hardware requirements and multi-node configuration.
+Pre-filtered Indian-language SFT splits are located in `data/train/` (`6,717` train / `353` val). See [training/README.md](training/README.md) for hardware requirements and multi-node setup.
 
 ```bash
 pip install -r training/requirements.txt
@@ -187,27 +204,14 @@ HOST_GPU_NUM=1 YAML_FILE=panini_1_lora_sft.yaml bash train_lf_dense.sh
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Readiness probe (`200` when backend ready, `503` when degraded) |
+| `GET` | `/api/health` | Readiness probe (`200` when ready, `503` when degraded) |
 | `GET` | `/api/metrics` | Engine status + SQLite cache hit rate, char count, and avg latency |
-| `GET` | `/api/languages` | Returns the 15 supported languages with script & RTL flags |
+| `GET` | `/api/languages` | Returns the 15 supported languages with script & RTL metadata |
 | `POST` | `/api/translate` | Single translation with mode, glossary, style, and cache options |
 | `POST` | `/api/translate/batch` | Concurrent batch translation (up to 50 items, `Semaphore(4)`) |
 | `GET` / `DELETE` | `/api/history` | Retrieve or clear recent translations from SQLite |
 | `POST` | `/api/evaluate` | Pointwise 0–100 rubric-based translation evaluation |
 | `GET` | `/api/eval-samples` | Fetch curated Indic FLORES evaluation samples (`limit=1..50`) |
-
-### Example Request
-```bash
-curl -X POST http://127.0.0.1:8000/api/translate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "source_text": "Digital public infrastructure in India has transformed instant payments.",
-    "source_lang": "en",
-    "target_lang": "hi",
-    "mode": "terminology",
-    "glossary": [{"source": "Digital public infrastructure", "target": "डिजिटल पब्लिक इंफ्रास्ट्रक्चर"}]
-  }'
-```
 
 ---
 
@@ -216,7 +220,7 @@ curl -X POST http://127.0.0.1:8000/api/translate \
 | Variable | Default | Description |
 |---|---|---|
 | `MODEL_BACKEND` | `auto` | `auto` \| `openai_compat` \| `llamacpp` \| `transformers` |
-| `MODEL_NAME` | `hlls/Panini-1` | Hugging Face model ID or display name |
+| `MODEL_NAME` | `hlls/Panini-1` | Model identifier or display name |
 | `GGUF_FILENAME` | `Panini-1-Q4_K_M.gguf` | Target `.gguf` file inside `MODEL_DIR` |
 | `MODEL_DIR` | `./models` | Directory containing local GGUF weights |
 | `MODEL_API_URL` | `http://127.0.0.1:8080/v1/chat/completions` | OpenAI-compatible inference endpoint |
@@ -228,7 +232,7 @@ curl -X POST http://127.0.0.1:8000/api/translate \
 
 ---
 
-## Testing & Verification
+## Testing
 
 ```bash
 python -m pytest backend/tests -v
@@ -241,7 +245,7 @@ python -m py_compile ui/app.py
 
 ```bibtex
 @software{hlls2026panini1,
-  title  = {Panini-1: Production Neural Machine Translation for Indian Languages},
+  title  = {Panini-1: Neural Machine Translation for Indian Languages},
   author = {{HarVa Literary \& Linguistic Systems Lab (HLLS)}},
   year   = {2026},
   url    = {https://github.com/harvatechs/Panini-1}
@@ -250,4 +254,4 @@ python -m py_compile ui/app.py
 
 ## License
 
-Licensed under the **Apache-2.0 License**. See [LICENSE.txt](LICENSE.txt) for full terms.
+Licensed under the **Apache-2.0 License**. See [LICENSE.txt](LICENSE.txt) for details.

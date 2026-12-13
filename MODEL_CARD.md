@@ -25,17 +25,34 @@ tags:
 - multilingual
 - panini
 - panini-1
+- laplace-1
 - hlls
 - gguf
 - llama-cpp
 ---
 
+![Panini-1](assets/panini-1-banner.png)
+
 # Panini-1 (`1.8B`)
 
-**Panini-1** is an open-source `1.8B`-parameter multilingual neural machine translation model built and managed by **HarVa Literary & Linguistic Systems Lab (HLLS)**, specialized for **14 Indian languages paired with English**.
+**Panini-1** is an open-source, `1.8B`-parameter multilingual neural machine translation model developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** (Made in India) for **14 Indian languages paired with English**.
 
-* **GitHub Platform & Studio:** [harvatechs/Panini-1](https://github.com/harvatechs/Panini-1)
+* **Platform & Source Code:** [github.com/harvatechs/Panini-1](https://github.com/harvatechs/Panini-1)
 * **License:** Apache-2.0
+
+---
+
+## Architecture Note (`Laplace-1` & `hunyuan-dense`)
+
+> This release packages weights under the `hunyuan-dense` GGUF architecture key because `llama-server` currently encounters weight-loading issues with our custom causal decoder-only architecture (**Laplace-1**). Native **Laplace-1** weights will be released over the next few months.
+
+---
+
+## Self-Development System
+
+**Panini-1** is built using an internal **Self-Development System**:
+1. **Skill-Based Instruction Manual:** Build procedures, data curation rules, training parameters, and verification gates are structured as explicit operational documentation so the fine-tuned model can execute the model-building workflow.
+2. **Negative Feedback Loop (Custom Logging):** A custom logging mechanism captures build deviations and metric deltas, automatically updating the documentation and iterating on the build until exact target metrics are verified.
 
 ---
 
@@ -45,11 +62,12 @@ tags:
 |---|---|
 | **Model Name** | `Panini-1` |
 | **Organization** | HarVa Literary & Linguistic Systems Lab (HLLS) |
-| **Architecture** | Dense Causal LM (`1.8B` parameters, QK-Norm) |
+| **Target Architecture** | **Laplace-1** (custom causal decoder-only; `hunyuan-dense` GGUF key for `llama-server` compatibility) |
+| **Exact Parameters** | `1,791,080,448` (`~1.79B` across `354` tensors) |
 | **Hidden / Intermediate Size** | `2048` / `6144` |
 | **Layers / Attention Heads** | `32` layers · `16` Q heads / `4` KV heads (GQA) |
 | **Context Window** | `8192` tokens (`max_tokens: 4096`) |
-| **Quantization Provided** | `Panini-1-Q4_K_M.gguf` (`4-bit` K-quant medium, ~1.1 GB) |
+| **Quantization** | `Panini-1-Q4_K_M.gguf` (`4-bit` K-quant medium, `1.35 GB`) |
 
 ---
 
@@ -75,6 +93,12 @@ tags:
 
 ---
 
+## Benchmark Data
+
+*Benchmark results across FLORES-200 (14 Indian languages + English) and Panini QA rubrics are coming soon.*
+
+---
+
 ## Recommended Inference Parameters
 
 ```json
@@ -91,19 +115,19 @@ tags:
 
 ## Quick Usage
 
-### 1. `llama.cpp` OpenAI-Compatible Server
+### `llama.cpp` OpenAI-Compatible Server
 ```bash
 llama-server -m Panini-1-Q4_K_M.gguf --jinja -c 8192 --port 8080
 ```
 
-### 2. Prompt Template (Standard Translation)
+### Standard Translation Prompt
 ```text
 Translate the following text into Hindi. Note that you should only output the translated result without any additional explanation:
 
 Digital public infrastructure in India has transformed instant payments.
 ```
 
-### 3. Full-Stack Studio (FastAPI + Streamlit)
+### Full-Stack Platform (FastAPI + Streamlit)
 ```bash
 git clone https://github.com/harvatechs/Panini-1.git
 cd Panini-1
@@ -118,9 +142,9 @@ pip install -r backend/requirements.txt
 
 ```bibtex
 @software{hlls2026panini1,
-  title  = {Panini-1: Production Neural Machine Translation for Indian Languages},
+  title  = {Panini-1: Neural Machine Translation for Indian Languages},
   author = {{HarVa Literary \& Linguistic Systems Lab (HLLS)}},
   year   = {2026},
-  url    = {https://github.com/harvatechs/Panini-1}
+  url    = {https://huggingface.co/harvadeeplabs/Panini-1}
 }
 ```
