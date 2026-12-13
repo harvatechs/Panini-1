@@ -26,7 +26,7 @@ tags:
 - panini
 - panini-1
 - laplace-1
-- hlls
+- asimov
 - gguf
 - llama-cpp
 ---
@@ -35,12 +35,12 @@ tags:
 
 # Panini-1 (`1.8B`)
 
-**Panini-1** is an open-source, `1.8B`-parameter multilingual neural machine translation model developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** (Made in India) for **14 Indian languages paired with English**.
+**Panini-1** is an open-source, `1.8B`-parameter multilingual neural machine translation model developed by **Asimov Super Intelligence** (Made in India) for **14 Indian languages paired with English**.
 
 * **Platform & Source Code:** [github.com/harvatechs/Panini-1](https://github.com/harvatechs/Panini-1)
 * **License:** Apache-2.0
 
-### Experimental Origin: SDS / Self-Development System
+### Experimental Origin: Self-Development System
 
 This is an experimental model built using **Self-Development System (SDS)** / **Self-Development System**—a research paradigm exploring how one model can autonomously develop and reproduce its next-generation successor and heritage. It was constructed as a **clean-room build from scratch** via an internal fine-tuned DeepSeek-based harness system orchestrating a fine-tuned Gemma-based system on consumer hardware:
 
@@ -68,7 +68,7 @@ This is an experimental model built using **Self-Development System (SDS)** / **
 | Attribute | Value |
 |---|---|
 | **Model Name** | `Panini-1` |
-| **Organization** | HarVa Literary & Linguistic Systems Lab (HLLS) |
+| **Organization** | Asimov Super Intelligence |
 | **Target Architecture** | **Laplace-1** (custom causal decoder-only; `hunyuan-dense` GGUF key for `llama-server` compatibility) |
 | **Exact Parameters** | `1,791,080,448` (`~1.79B` across `354` tensors) |
 | **Hidden / Intermediate Size** | `2048` / `6144` |
@@ -185,9 +185,9 @@ pip install -r backend/requirements.txt
 ## Citation
 
 ```bibtex
-@software{hlls2026panini1,
+@software{asimov2026panini1,
   title  = {Panini-1: Neural Machine Translation for Indian Languages},
-  author = {{HarVa Literary \& Linguistic Systems Lab (HLLS)}},
+  author = {{Asimov Super Intelligence}},
   year   = {2026},
   url    = {https://huggingface.co/harvadeeplabs/Panini-1}
 }

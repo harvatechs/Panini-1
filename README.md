@@ -5,7 +5,7 @@
 # Panini (`Panini-1`)
 
 **Neural Machine Translation Platform for Indian Languages**  
-*Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · Made in India*
+*Developed by **Asimov Super Intelligence***
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
 [![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
@@ -23,7 +23,7 @@
 
 ## Overview
 
-**Panini** (`Panini-1`) is an open-source, `1.8B`-parameter neural machine translation model and Python runtime platform developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** for **14 Indian languages paired with English**.
+**Panini** (`Panini-1`) is an open-source, `1.8B`-parameter neural machine translation model and Python runtime platform developed by **Asimov Super Intelligence** for **14 Indian languages paired with English**.
 
 The repository provides:
 * **FastAPI Inference Gateway (`backend/`):** REST API with sliding-window per-IP rate limiting, GZip compression, request tracing (`X-Request-ID`, `X-Process-Time-Ms`), bounded-concurrency batching, and SQLite WAL caching and history.
@@ -82,7 +82,7 @@ flowchart LR
 | Attribute | Specification |
 |---|---|
 | **Model Repository** | [`harvadeeplabs/Panini-1`](https://huggingface.co/harvadeeplabs/Panini-1) |
-| **Organization** | HarVa Literary & Linguistic Systems Lab (HLLS) |
+| **Organization** | Asimov Super Intelligence |
 | **Target Architecture** | **Laplace-1** (custom causal decoder-only; packaged with `hunyuan-dense` GGUF key for `llama-server` compatibility) |
 | **Parameter Count** | `~1.79B` (`1,791,080,448` exact parameters across `354` tensors) |
 | **Hidden / Intermediate Size** | `2048` / `6144` |
@@ -253,7 +253,7 @@ HOST_GPU_NUM=1 YAML_FILE=panini_1_lora_sft.yaml bash train_lf_dense.sh
 | Variable | Default | Description |
 |---|---|---|
 | `MODEL_BACKEND` | `auto` | `auto` \| `openai_compat` \| `llamacpp` \| `transformers` |
-| `MODEL_NAME` | `hlls/Panini-1` | Model identifier or display name |
+| `MODEL_NAME` | `harvadeeplabs/Panini-1` | Model identifier or display name |
 | `GGUF_FILENAME` | `Panini-1-Q4_K_M.gguf` | Target `.gguf` file inside `MODEL_DIR` |
 | `MODEL_DIR` | `./models` | Directory containing local GGUF weights |
 | `MODEL_API_URL` | `http://127.0.0.1:8080/v1/chat/completions` | OpenAI-compatible inference endpoint |
@@ -277,9 +277,9 @@ python -m py_compile ui/app.py
 ## Citation
 
 ```bibtex
-@software{hlls2026panini1,
+@software{asimov2026panini1,
   title  = {Panini-1: Neural Machine Translation for Indian Languages},
-  author = {{HarVa Literary \& Linguistic Systems Lab (HLLS)}},
+  author = {{Asimov Super Intelligence}},
   year   = {2026},
   url    = {https://github.com/harvatechs/Panini-1}
 }
