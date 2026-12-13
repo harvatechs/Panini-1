@@ -8,6 +8,7 @@
 *Developed by **HarVa Literary & Linguistic Systems Lab (HLLS)** · Made in India*
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
+[![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
 [![License](https://img.shields.io/badge/License-Apache--2.0-2563eb.svg)](LICENSE.txt)
 [![CI](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml/badge.svg)](https://github.com/harvatechs/Panini-1/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
@@ -48,6 +49,20 @@ The repository provides:
 
 ---
 
+## Recursive Self-Development & Origin (SDS / SHM)
+
+> **India's First Recursive Self-Development & Improvement (RSI) Model**  
+> **Panini-1** is an experimental research model demonstrating **Self-Development Systems (SDS)** / **Synthetic Heritage Modeling (SHM)**—an autonomous pipeline where one model develops and reproduces its next-generation successor and lineage.
+
+| Build Attribute | Specification |
+| :--- | :--- |
+| **Methodology** | Fine-tuned internal DeepSeek-based harness orchestrating a fine-tuned Gemma-based system for a **clean-room build from scratch** |
+| **Research Paradigm** | **SDS** (Self-Development System) / **SHM** (Synthetic Heritage Modeling) |
+| **Compute Hardware** | Single **NVIDIA GeForce RTX 3050 (6 GB VRAM)** · **AMD Ryzen 5 5500** (6 Cores, 12 Threads @ 3.60 GHz) · **16.0 GB RAM** @ 3200 MT/s |
+| **Total Build Time** | **~5 hours** end-to-end (including **~1.5 hours** of manual model architecture and specification documentation; excluding benchmark evaluation) |
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -79,7 +94,7 @@ flowchart LR
 
 ---
 
-## Benchmark Data
+## Benchmark Results (`PES v1.0`)
 
 *Benchmark results across FLORES-200 (14 Indian languages + English) and Panini QA rubrics are coming soon.*
 

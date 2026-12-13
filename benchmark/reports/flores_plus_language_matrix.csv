@@ -1,0 +1,7 @@
+direction,indictrans2-1b,nllb-600m,panini-1-det,panini-1-v2
+eng_Latn -> hin_Deva,63.98,57.25,54.78,54.25
+eng_Latn -> kan_Knda,52.59,46.83,45.86,45.49
+eng_Latn -> tam_Taml,58.71,48.93,49.53,49.59
+hin_Deva -> eng_Latn,71.19,64.56,64.55,65.58
+kan_Knda -> eng_Latn,35.36,57.57,55.57,53.67
+tam_Taml -> eng_Latn,27.62,57.33,55.77,55.56

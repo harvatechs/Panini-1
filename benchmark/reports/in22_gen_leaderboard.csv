@@ -1,0 +1,5 @@
+model,chrfpp,chrf,bleu,ter,script_accuracy_pct,empty_rate_pct
+"Panini-1 (1.8B Q4_K_M, SysPrompt)",47.64,51.29,17.52,71.98,100.0,0.0
+"Panini-1 (1.8B Q4_K_M, Greedy)",47.64,51.34,17.47,72.65,100.0,0.0
+NLLB-200 Distilled (600M),46.91,50.12,19.21,68.23,100.0,0.0
+IndicTrans2 (1B),43.53,46.78,16.91,81.67,100.0,0.0

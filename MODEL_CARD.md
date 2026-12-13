@@ -40,6 +40,13 @@ tags:
 * **Platform & Source Code:** [github.com/harvatechs/Panini-1](https://github.com/harvatechs/Panini-1)
 * **License:** Apache-2.0
 
+### Experimental Origin: SDS / SHM
+
+This is an experimental model built using **Self-Development System (SDS)** / **Synthetic Heritage Modeling (SHM)**—a research paradigm exploring how one model can autonomously develop and reproduce its next-generation successor and heritage. It was constructed as a **clean-room build from scratch** via an internal fine-tuned DeepSeek-based harness system orchestrating a fine-tuned Gemma-based system on consumer hardware:
+
+- **Hardware:** Single **NVIDIA GeForce RTX 3050 (6 GB VRAM)** · **AMD Ryzen 5 5500** (6 Cores, 12 Threads @ 3.60 GHz) · **16.0 GB RAM** @ 3200 MT/s
+- **Build Time:** **~5 hours** total (including **~1.5 hours** of manual model architecture and specification documentation; excluding benchmark evaluation)
+
 ---
 
 ## Architecture Note (`Laplace-1` & `hunyuan-dense`)
@@ -110,6 +117,24 @@ tags:
   "max_tokens": 4096
 }
 ```
+
+---
+
+## Benchmark Evaluation (`PES v1.0`)
+
+Evaluated on `900` matched segments per model (`50` segments/direction × `6` bidirectional pairs: `eng_Latn ↔ hin_Deva, kan_Knda, tam_Taml`) across **FLORES+ (`devtest`)**, **IN22-Gen (`test`)**, and **IN22-Conv (`test`)** using SacreBLEU `chrF++` (`nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0`):
+
+| Dataset | Panini-1 (`1.8B Q4_K_M`) | NLLB-200 Distilled (`600M`) | IndicTrans2 (`1B`)* |
+| :--- | ---: | ---: | ---: |
+| **IN22-Gen (`test`)** | **47.64** | 46.91 | 43.52 |
+| **FLORES+ (`devtest`)** | 54.34 | **55.41** | 51.58 |
+| **IN22-Conv (`test`)** | 42.75 | **43.05** | 40.17 |
+
+- **7-Mode Instruction Following:** `84.6%` (`11/13`) overall; **100%** on **Structured Data (`4/4`: JSON, XML, HTML, YAML)**, **Terminology (`2/2`)**, **Default Negation/Numeric Fidelity (`2/2`)**, **Style (`1/1`)**, and **Context (`1/1`)**.
+- **Efficiency (CPU):** `12.16 s` cold start (2.24× faster than NLLB-200 600M's `27.28 s`), `4,665.1 ms` P50 latency, `0.10 GB` Python process RAM delta.
+- **Statistical Significance (`Panini-1` vs. `NLLB-200 600M`):** Statistically indistinguishable on `16/18` pairs (`p_holm >= 0.288`); significant `+5.03 chrF++` gain on conversational Tamil (`IN22-Conv eng_Latn -> tam_Taml`, `p_holm = 0.034`).
+
+*\*Note: `IndicTrans2 (1B)` `EN -> HI/KN/TA` and `HI -> EN` (`600` segments) include Devanagari pivot transliteration; `KN/TA -> EN` (`300` segments) ran prior to Devanagari pivot transliteration and could not be re-run due to `2.41 GB` available host RAM. Full report: [BENCHMARKS.md](BENCHMARKS.md).*
 
 ---
 

@@ -1,0 +1,19 @@
+baseline,candidate,dataset,direction,n_samples,baseline_chrfpp,candidate_chrfpp,delta_chrfpp,ci_95_low,ci_95_high,p_value,p_holm,significant_0_05
+indictrans2-1b,panini-1-det,flores_plus,eng_Latn -> hin_Deva,50,63.98,54.78,-9.2,-12.85,-5.98,0.002,0.036,True
+indictrans2-1b,panini-1-det,flores_plus,eng_Latn -> kan_Knda,50,52.59,45.86,-6.73,-8.89,-4.55,0.002,0.036,True
+indictrans2-1b,panini-1-det,flores_plus,eng_Latn -> tam_Taml,50,58.71,49.53,-9.19,-11.84,-6.59,0.002,0.036,True
+indictrans2-1b,panini-1-det,flores_plus,hin_Deva -> eng_Latn,50,71.19,64.55,-6.65,-9.56,-4.04,0.002,0.036,True
+indictrans2-1b,panini-1-det,flores_plus,kan_Knda -> eng_Latn,50,35.36,55.57,20.21,16.61,24.3,0.002,0.036,True
+indictrans2-1b,panini-1-det,flores_plus,tam_Taml -> eng_Latn,50,27.62,55.77,28.15,24.45,31.88,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_conv,eng_Latn -> hin_Deva,50,54.08,51.01,-3.08,-7.08,1.22,0.168,0.336,False
+indictrans2-1b,panini-1-det,in22_conv,eng_Latn -> kan_Knda,50,32.07,29.35,-2.72,-5.15,-0.75,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_conv,eng_Latn -> tam_Taml,50,37.76,39.33,1.57,-1.86,5.47,0.384,0.384,False
+indictrans2-1b,panini-1-det,in22_conv,hin_Deva -> eng_Latn,50,61.98,52.41,-9.57,-12.59,-6.86,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_conv,kan_Knda -> eng_Latn,50,27.47,41.32,13.85,10.32,17.84,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_conv,tam_Taml -> eng_Latn,50,27.68,43.1,15.42,11.07,20.76,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_gen,eng_Latn -> hin_Deva,50,54.45,46.32,-8.13,-11.09,-5.47,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_gen,eng_Latn -> kan_Knda,50,48.67,39.38,-9.29,-11.61,-6.99,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_gen,eng_Latn -> tam_Taml,50,44.75,41.57,-3.18,-5.53,-0.96,0.008,0.036,True
+indictrans2-1b,panini-1-det,in22_gen,hin_Deva -> eng_Latn,50,61.19,56.32,-4.87,-6.88,-2.82,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_gen,kan_Knda -> eng_Latn,50,29.92,53.78,23.85,20.58,26.94,0.002,0.036,True
+indictrans2-1b,panini-1-det,in22_gen,tam_Taml -> eng_Latn,50,22.17,48.5,26.33,21.72,30.43,0.002,0.036,True

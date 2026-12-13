@@ -1,0 +1,15 @@
+{
+  "run_name": "nllb-600m",
+  "adapter": "nllb",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "model_revision": "f8d333a098d1",
+  "deterministic": true,
+  "beams": 1,
+  "batch_size": 16,
+  "total_segments": 900,
+  "total_failures": 0,
+  "elapsed_s": 2221.43,
+  "peak_vram_gb": 0.0,
+  "hardware": "NVIDIA GeForce RTX 3050",
+  "platform": "Windows-10-10.0.26200-SP0"
+}

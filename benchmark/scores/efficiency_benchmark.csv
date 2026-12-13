@@ -1,0 +1,3 @@
+model,precision,cold_start_s,p50_latency_ms,p95_latency_ms,p99_latency_ms,throughput_chars_per_s,throughput_reqs_per_s,peak_torch_vram_gb,process_ram_delta_gb,hardware
+"Panini-1 (1.8B Q4_K_M, Greedy)",GGUF Q4_K_M (CPU),12.16,4665.1,5949.5,6068.4,18.9,0.21,0.0,0.1,NVIDIA GeForce RTX 3050
+NLLB-200 Distilled (600M),FP32 (CPU),27.28,2876.6,4740.1,4938.3,28.3,0.32,0.0,1.72,NVIDIA GeForce RTX 3050
