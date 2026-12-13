@@ -33,13 +33,6 @@ The repository provides:
 
 ---
 
-## Architecture Note (`Laplace-1` & `hunyuan-dense`)
-
-> **Runtime Compatibility Note:**  
-> This release uses the `hunyuan-dense` GGUF architecture key because `llama-server` currently encounters weight-loading issues with our custom causal decoder-only architecture (**Laplace-1**). An updated release using native **Laplace-1** weights is scheduled over the next few months.
-
----
-
 ## Self-Development System
 
 **Panini-1** is built using an internal **Self-Development System** designed for deterministic, repeatable model engineering:
@@ -49,10 +42,10 @@ The repository provides:
 
 ---
 
-## Recursive Self-Development & Origin (SDS / Self-Development System)
+## Recursive Self-Development & Origin (Self-Development System)
 
 > **India's First Recursive Self-Development & Improvement (RSI) Model**  
-> **Panini-1** is an experimental research model demonstrating **Self-Development Systems (SDS)** / **Self-Development System**—an autonomous pipeline where one model develops and reproduces its next-generation successor and lineage.
+> **Panini-1** is an experimental research model demonstrating **Self-Development Systems (SDS)** an autonomous pipeline where one model develops and reproduces its next-generation successor and lineage.
 
 | Build Attribute | Specification |
 | :--- | :--- |
@@ -271,6 +264,13 @@ HOST_GPU_NUM=1 YAML_FILE=panini_1_lora_sft.yaml bash train_lf_dense.sh
 python -m pytest backend/tests -v
 python -m py_compile ui/app.py
 ```
+
+---
+
+## Architecture Note (`Laplace-1` & `hunyuan-dense`)
+
+> **Runtime Compatibility Note:**  
+> This release uses the `hunyuan-dense` GGUF architecture key because `llama-server` currently encounters weight-loading issues with our custom causal decoder-only architecture (**Laplace-1**). An updated release using native **Laplace-1** weights is scheduled over the next few months.
 
 ---
 
