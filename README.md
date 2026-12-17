@@ -7,6 +7,7 @@
 **Neural Machine Translation Platform for Indian Languages**  
 *Developed by **Asimov Super Intelligence***
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1bQMQ6sA1YUaOmk-HbudCSj7CEe0FkR4-)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-harvadeeplabs%2FPanini--1-ffc107?logoColor=white)](https://huggingface.co/harvadeeplabs/Panini-1)
 [![RSI](https://img.shields.io/badge/India's%20First-RSI%20Model%20-8b5cf6.svg)](#-recursive-self-development--origin-sds--shm)
 [![License](https://img.shields.io/badge/License-Apache--2.0-2563eb.svg)](LICENSE.txt)
